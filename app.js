@@ -82,7 +82,7 @@ function paper(p){
   const details=(p.affiliations||[]).map(esc).join(" · ");
   const tags=(p.keywords||[]).map(v=>pick("keywords",v)).join("");
   const time=[dateText(p.date),p.time,p.room].filter(Boolean).join(" · ");
-  const session=[!separateCodes && p.code,p.session].filter(Boolean).join(" · ");
+  const session=[!separateCodes && !p.session?.startsWith(p.code) && p.code,p.session].filter(Boolean).join(" · ");
   return `<article class="paper">
   <div class="meta">${p.type?pick("type",p.type,p.type,"badge"):""}${p.track?pick("track",p.track,p.track,"badge"):""}${p.award?pick("award",p.award,p.award,"badge award"):""}${time?`<span>${esc(time)} ·</span>`:""}<span>#${esc(p.id)}${p.presentation?" · "+esc(p.presentation):""}</span></div>
   <button class="bookmark" data-save="${esc(p.id)}" aria-pressed="${isSaved}" aria-label="${isSaved?"Unsave":"Save"} paper ${esc(p.id)}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button>
@@ -114,7 +114,7 @@ function sessions(){
     const p=rows[0];
     const times=rows.flatMap(r=>r.time?.match(/\d\d:\d\d/g)||[]).sort();
     const window=[dateText(p.date),[...new Set([times[0],times.at(-1)])].filter(Boolean).join("–"),p.room].filter(Boolean).join(" · ");
-    return `<button class="block" data-field="session" data-value="${esc(p.session)}" data-date="${esc(p.date)}"><div class="label">${esc(window)}</div><h3>${esc([!separateCodes && p.code,p.session].filter(Boolean).join(" · "))}</h3><p>${rows.length} ${rows.length===1?"paper":"papers"} →</p></button>`;
+    return `<button class="block" data-field="session" data-value="${esc(p.session)}" data-date="${esc(p.date)}"><div class="label">${esc(window)}</div><h3>${esc([!separateCodes && !p.session?.startsWith(p.code) && p.code,p.session].filter(Boolean).join(" · "))}</h3><p>${rows.length} ${rows.length===1?"paper":"papers"} →</p></button>`;
   }).join("") || '<p>No scheduled sessions for this selection.</p>';
 }
 function render(){
@@ -197,7 +197,7 @@ function bind(){
 let separateCodes=false;
 async function start(){
   backdrop();
-  const response=await fetch("data.json");
+  const response=await fetch("data.json?v=sessions2");
   if(!response.ok)throw Error(response.statusText);
   const rows=await response.json();
   separateCodes=summary(rows,"code").length>summary(rows,"session").length;

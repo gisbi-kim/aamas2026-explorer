@@ -23,7 +23,7 @@ The chairs' welcome in the [conference proceedings](https://cyprusconferences.or
 
 ## Schedule and awards
 
-The [detailed programme](https://cyprusconferences.org/aamas2026/detailed-program/) supplies 640 dates and 633 session times in local Cyprus time (UTC+3). Each time range describes a session. Seven Thursday demonstrations have a date only because their programme block points to a keynote. Seven AI4CBI-only works have no listed time or date. The `poster` field retains the second Wednesday window for six repeated posters and the poster times for 34 doctoral contributions.
+The [detailed programme](https://cyprusconferences.org/aamas2026/detailed-program/) supplies 640 dates and 633 session times in local Cyprus time (UTC+3). Each time range describes a session. The 64 primary blocks include six poster sessions and five demonstration sessions, distinguished by day and morning or afternoon. Seven Thursday demonstrations have a date only because their programme block points to a keynote. Seven AI4CBI-only works have no listed time or date. The `poster` field retains the second Wednesday window for six repeated posters and the poster times for 34 doctoral contributions.
 
 The `track` field follows the named research area on each programme entry when available. The [paper awards](https://cyprusconferences.org/aamas2026/awards/) and [demonstration award](https://cyprusconferences.org/aamas2026/best-demonstration-award/) pages identify four winners, 15 nominees and two other Blue Sky selections.
 

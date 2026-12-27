@@ -332,6 +332,12 @@ def build(client, cache):
     publications, indexed = publication_index(fetch)
     labels = affiliations(fetch, publications)
     rows = make_rows(accepted, schedule, publications, indexed, labels)
+    # Split repeated morning and afternoon poster/demo blocks in the session filter.
+    for row in rows:
+        if row.get("session") in ("Poster Session", "Demonstration Session"):
+            period = "AM" if int(row["time"].split(":")[0]) < 12 else "PM"
+            row["session"] += f" · May {row['date'][-2:]} {period}"
+    assert len({row["session"] for row in rows if row.get("session")}) == 64
     add_awards(rows, page)
     assert len(rows) == len({row["id"] for row in rows}) == 647
     assert len({key(row["title"]) for row in rows}) == 646
